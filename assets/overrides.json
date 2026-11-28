@@ -1,5 +1,7 @@
 {
   "en": {
+    "settings.general-settings-dialog.alt-click-trigger": "Open menu with Alt + left click",
+    "settings.general-settings-dialog.alt-click-trigger-info": "When enabled, holding Alt and left-clicking anywhere opens the first menu (or the one bound to Ctrl+Space). Turn this off if Alt + click is used by other programs.",
     "settings.favorites": "Favorites",
     "settings.save-error-title": "Could not save settings",
     "settings.save-error-message": "Orbit Actions could not write {{file}}.\n\n{{error}}\n\nThe previous version of the file is still in place. Check that the disk is not full and that the folder is writable.",

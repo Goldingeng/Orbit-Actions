@@ -334,6 +334,7 @@ fn general(ed: &mut Editor, ui: &mut egui::Ui) {
         bool_row(ui, &mut c, "enableTurboMode", t("enable-turbo-mode"), t("enable-turbo-mode-info"), true);
         bool_row(ui, &mut c, "hoverModeNeedsConfirmation", t("require-click-for-hover-mode"), t("require-click-for-hover-mode-info"), false);
         bool_row(ui, &mut c, "enableGamepad", t("enable-gamepad-support"), t("enable-gamepad-support-info"), true);
+        bool_row(ui, &mut c, "altClick", t("alt-click-trigger"), t("alt-click-trigger-info"), false);
 
         heading(ui, t("menu-behavior"));
         bool_row(ui, &mut c, "keepInputFocus", t("keep-input-focus"), t("keep-input-focus-info"), false);
