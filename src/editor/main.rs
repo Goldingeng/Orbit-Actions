@@ -178,8 +178,6 @@ fn daemon_window() -> windows_sys::Win32::Foundation::HWND {
     unsafe { FindWindowW(class.as_ptr(), std::ptr::null()) }
 }
 
-/// Starts orbit-actions.exe (tray icon, hotkeys, menus) next to this program
-/// when it is not running, e.g. after the user chose Quit in the tray menu.
 fn ensure_daemon() {
     if !daemon_window().is_null() {
         return;

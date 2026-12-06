@@ -46,6 +46,8 @@
     "settings.new-collection-name": "Collection"
   },
   "ru": {
+    "settings.general-settings-dialog.alt-click-trigger": "Открывать меню по Alt + левый клик",
+    "settings.general-settings-dialog.alt-click-trigger-info": "Если включено, удерживайте Alt и щёлкните левой кнопкой мыши в любом месте, чтобы открыть первое меню (или меню, назначенное на Ctrl+Space). Выключите, если Alt + клик используется в других программах.",
     "settings.favorites": "Избранное",
     "settings.save-error-title": "Не удалось сохранить настройки",
     "settings.save-error-message": "Orbit Actions не смог записать {{file}}.\n\n{{error}}\n\nПредыдущая версия файла осталась на месте. Проверьте, что диск не заполнен и в папку можно писать.",
@@ -93,6 +95,8 @@
     "settings.new-collection-name": "Набор"
   },
   "de": {
+    "settings.general-settings-dialog.alt-click-trigger": "Menü mit Alt + Linksklick öffnen",
+    "settings.general-settings-dialog.alt-click-trigger-info": "Wenn aktiviert, öffnet ein Linksklick mit gedrückter Alt-Taste an beliebiger Stelle das erste Menü (oder das Menü auf Strg+Leertaste). Deaktivieren Sie dies, wenn Alt + Klick von anderen Programmen verwendet wird.",
     "settings.about-dialog.message": "Orbit Actions ist ein schnelles Kreismenü für Windows, geschrieben in Rust. Es ist ein Fork des Open-Source-Projekts Kando von Simon Schneegans und übernimmt dessen Bedienkonzept, Themes und Übersetzungen.",
     "settings.about-dialog.kando-version": "Version",
     "settings.about-dialog.kando-backend": "Plattform",
@@ -107,6 +111,8 @@
     "settings.new-collection-name": "Sammlung"
   },
   "fr": {
+    "settings.general-settings-dialog.alt-click-trigger": "Ouvrir le menu avec Alt + clic gauche",
+    "settings.general-settings-dialog.alt-click-trigger-info": "Si activé, maintenir Alt et faire un clic gauche n'importe où ouvre le premier menu (ou celui associé à Ctrl+Espace). Désactivez cette option si Alt + clic est utilisé par d'autres programmes.",
     "settings.about-dialog.message": "Orbit Actions est un menu circulaire rapide pour Windows écrit en Rust. C'est un fork du projet open source Kando de Simon Schneegans, dont il reprend le mode d'interaction, les thèmes et les traductions.",
     "settings.about-dialog.kando-version": "Version",
     "settings.about-dialog.kando-backend": "Plateforme",
@@ -121,6 +127,8 @@
     "settings.new-collection-name": "Collection"
   },
   "es": {
+    "settings.general-settings-dialog.alt-click-trigger": "Abrir el menú con Alt + clic izquierdo",
+    "settings.general-settings-dialog.alt-click-trigger-info": "Si está activado, mantener Alt y hacer clic izquierdo en cualquier lugar abre el primer menú (o el asignado a Ctrl+Espacio). Desactívalo si otros programas usan Alt + clic.",
     "settings.about-dialog.message": "Orbit Actions es un menú circular rápido para Windows escrito en Rust. Es un fork del proyecto de código abierto Kando de Simon Schneegans y conserva su forma de uso, sus temas y sus traducciones.",
     "settings.about-dialog.kando-version": "Versión",
     "settings.about-dialog.kando-backend": "Plataforma",
@@ -135,6 +143,8 @@
     "settings.new-collection-name": "Colección"
   },
   "it": {
+    "settings.general-settings-dialog.alt-click-trigger": "Apri il menu con Alt + clic sinistro",
+    "settings.general-settings-dialog.alt-click-trigger-info": "Se attivo, tenendo premuto Alt e facendo clic sinistro in qualsiasi punto si apre il primo menu (o quello associato a Ctrl+Spazio). Disattivalo se Alt + clic è usato da altri programmi.",
     "settings.about-dialog.message": "Orbit Actions è un menu circolare veloce per Windows scritto in Rust. È un fork del progetto open source Kando di Simon Schneegans e ne mantiene il modello di interazione, i temi e le traduzioni.",
     "settings.about-dialog.kando-version": "Versione",
     "settings.about-dialog.kando-backend": "Piattaforma",
@@ -149,6 +159,8 @@
     "settings.new-collection-name": "Raccolta"
   },
   "pt": {
+    "settings.general-settings-dialog.alt-click-trigger": "Abrir o menu com Alt + clique esquerdo",
+    "settings.general-settings-dialog.alt-click-trigger-info": "Quando ativado, manter Alt premido e clicar com o botão esquerdo em qualquer lado abre o primeiro menu (ou o associado a Ctrl+Espaço). Desative se Alt + clique for usado por outros programas.",
     "settings.about-dialog.message": "O Orbit Actions é um menu circular rápido para Windows escrito em Rust. É um fork do projeto de código aberto Kando, de Simon Schneegans, e mantém o seu modelo de interação, temas e traduções.",
     "settings.about-dialog.kando-version": "Versão",
     "settings.about-dialog.kando-backend": "Plataforma",
@@ -163,6 +175,8 @@
     "settings.new-collection-name": "Coleção"
   },
   "pt-br": {
+    "settings.general-settings-dialog.alt-click-trigger": "Abrir o menu com Alt + clique esquerdo",
+    "settings.general-settings-dialog.alt-click-trigger-info": "Quando ativado, segurar Alt e clicar com o botão esquerdo em qualquer lugar abre o primeiro menu (ou o associado a Ctrl+Espaço). Desative se Alt + clique for usado por outros programas.",
     "settings.about-dialog.message": "O Orbit Actions é um menu circular rápido para Windows escrito em Rust. Ele é um fork do projeto de código aberto Kando, de Simon Schneegans, e mantém seu modelo de interação, temas e traduções.",
     "settings.about-dialog.kando-version": "Versão",
     "settings.about-dialog.kando-backend": "Plataforma",
@@ -177,6 +191,8 @@
     "settings.new-collection-name": "Coleção"
   },
   "nl": {
+    "settings.general-settings-dialog.alt-click-trigger": "Menu openen met Alt + linkermuisklik",
+    "settings.general-settings-dialog.alt-click-trigger-info": "Als dit is ingeschakeld, opent Alt ingedrukt houden en ergens met links klikken het eerste menu (of het menu dat aan Ctrl+Spatie is gekoppeld). Schakel dit uit als Alt + klik door andere programma's wordt gebruikt.",
     "settings.about-dialog.message": "Orbit Actions is een snel cirkelmenu voor Windows, geschreven in Rust. Het is een fork van het opensourceproject Kando van Simon Schneegans en neemt de bediening, thema's en vertalingen daarvan over.",
     "settings.about-dialog.kando-version": "Versie",
     "settings.about-dialog.kando-backend": "Platform",
@@ -191,6 +207,8 @@
     "settings.new-collection-name": "Collectie"
   },
   "da": {
+    "settings.general-settings-dialog.alt-click-trigger": "Åbn menu med Alt + venstreklik",
+    "settings.general-settings-dialog.alt-click-trigger-info": "Når det er slået til, åbner Alt + venstreklik et vilkårligt sted den første menu (eller den, der er tildelt Ctrl+Mellemrum). Slå det fra, hvis Alt + klik bruges af andre programmer.",
     "settings.about-dialog.message": "Orbit Actions er en hurtig cirkelmenu til Windows skrevet i Rust. Det er en fork af open source-projektet Kando af Simon Schneegans og bevarer dets betjening, temaer og oversættelser.",
     "settings.about-dialog.kando-version": "Version",
     "settings.about-dialog.kando-backend": "Platform",
@@ -205,6 +223,8 @@
     "settings.new-collection-name": "Samling"
   },
   "nb-no": {
+    "settings.general-settings-dialog.alt-click-trigger": "Åpne menyen med Alt + venstreklikk",
+    "settings.general-settings-dialog.alt-click-trigger-info": "Når dette er på, åpner Alt + venstreklikk hvor som helst den første menyen (eller den som er knyttet til Ctrl+Mellomrom). Slå det av hvis Alt + klikk brukes av andre programmer.",
     "settings.about-dialog.message": "Orbit Actions er en rask sirkelmeny for Windows skrevet i Rust. Det er en fork av åpen kildekode-prosjektet Kando av Simon Schneegans og beholder betjeningen, temaene og oversettelsene derfra.",
     "settings.about-dialog.kando-version": "Versjon",
     "settings.about-dialog.kando-backend": "Plattform",
@@ -219,6 +239,8 @@
     "settings.new-collection-name": "Samling"
   },
   "fi": {
+    "settings.general-settings-dialog.alt-click-trigger": "Avaa valikko Alt + vasemmalla napsautuksella",
+    "settings.general-settings-dialog.alt-click-trigger-info": "Kun tämä on käytössä, Alt-näppäimen pitäminen pohjassa ja vasen napsautus missä tahansa avaa ensimmäisen valikon (tai Ctrl+Välilyönti-näppäimiin liitetyn). Poista käytöstä, jos muut ohjelmat käyttävät Alt + napsautusta.",
     "settings.about-dialog.message": "Orbit Actions on nopea ympyrävalikko Windowsille, kirjoitettu Rustilla. Se on fork Simon Schneegansin avoimen lähdekoodin Kando-projektista ja säilyttää sen käyttötavan, teemat ja käännökset.",
     "settings.about-dialog.kando-version": "Versio",
     "settings.about-dialog.kando-backend": "Alusta",
@@ -233,6 +255,8 @@
     "settings.new-collection-name": "Kokoelma"
   },
   "pl": {
+    "settings.general-settings-dialog.alt-click-trigger": "Otwieraj menu przez Alt + lewy przycisk myszy",
+    "settings.general-settings-dialog.alt-click-trigger-info": "Po włączeniu przytrzymanie Alt i kliknięcie lewym przyciskiem w dowolnym miejscu otwiera pierwsze menu (lub przypisane do Ctrl+Spacja). Wyłącz, jeśli Alt + kliknięcie jest używane przez inne programy.",
     "settings.about-dialog.message": "Orbit Actions to szybkie menu kołowe dla Windows napisane w Rust. To fork projektu open source Kando autorstwa Simona Schneegansa, który zachowuje jego sposób obsługi, motywy i tłumaczenia.",
     "settings.about-dialog.kando-version": "Wersja",
     "settings.about-dialog.kando-backend": "Platforma",
@@ -247,6 +271,8 @@
     "settings.new-collection-name": "Kolekcja"
   },
   "cs": {
+    "settings.general-settings-dialog.alt-click-trigger": "Otevírat nabídku pomocí Alt + levé tlačítko",
+    "settings.general-settings-dialog.alt-click-trigger-info": "Když je zapnuto, podržení Alt a kliknutí levým tlačítkem kdekoli otevře první nabídku (nebo tu přiřazenou ke Ctrl+Mezerník). Vypněte, pokud Alt + kliknutí používají jiné programy.",
     "settings.about-dialog.message": "Orbit Actions je rychlé kruhové menu pro Windows napsané v Rustu. Je to fork open-source projektu Kando od Simona Schneeganse a zachovává jeho ovládání, motivy a překlady.",
     "settings.about-dialog.kando-version": "Verze",
     "settings.about-dialog.kando-backend": "Platforma",
@@ -261,6 +287,8 @@
     "settings.new-collection-name": "Kolekce"
   },
   "lt": {
+    "settings.general-settings-dialog.alt-click-trigger": "Atidaryti meniu su Alt + kairysis spustelėjimas",
+    "settings.general-settings-dialog.alt-click-trigger-info": "Įjungus, laikant Alt ir bet kur spustelėjus kairiuoju pelės mygtuku atidaromas pirmasis meniu (arba priskirtas Ctrl+Tarpas). Išjunkite, jei Alt + spustelėjimą naudoja kitos programos.",
     "settings.about-dialog.message": "Orbit Actions – greitas apskritas meniu, skirtas Windows ir parašytas Rust kalba. Tai Simono Schneeganso atvirojo kodo projekto Kando atšaka, išlaikanti jo valdymą, temas ir vertimus.",
     "settings.about-dialog.kando-version": "Versija",
     "settings.about-dialog.kando-backend": "Platforma",
@@ -275,6 +303,8 @@
     "settings.new-collection-name": "Rinkinys"
   },
   "uk": {
+    "settings.general-settings-dialog.alt-click-trigger": "Відкривати меню через Alt + лівий клік",
+    "settings.general-settings-dialog.alt-click-trigger-info": "Якщо ввімкнено, утримуйте Alt і клацніть лівою кнопкою миші будь-де, щоб відкрити перше меню (або меню, призначене на Ctrl+Space). Вимкніть, якщо Alt + клік використовують інші програми.",
     "settings.about-dialog.message": "Orbit Actions — швидке кругове меню для Windows, написане на Rust. Це форк відкритого проєкту Kando (автор Simon Schneegans): від нього взято модель керування, теми й переклади.",
     "settings.about-dialog.kando-version": "Версія",
     "settings.about-dialog.kando-backend": "Платформа",
@@ -289,6 +319,8 @@
     "settings.new-collection-name": "Набір"
   },
   "sr": {
+    "settings.general-settings-dialog.alt-click-trigger": "Отвори мени помоћу Alt + леви клик",
+    "settings.general-settings-dialog.alt-click-trigger-info": "Када је укључено, држање тастера Alt и леви клик било где отвара први мени (или мени додељен пречици Ctrl+Space). Искључите ако друге програме користе Alt + клик.",
     "settings.about-dialog.message": "Orbit Actions је брзи кружни мени за Windows написан у Rust-у. То је форк пројекта отвореног кода Kando, аутора Simon Schneegans, и задржава његов начин рада, теме и преводе.",
     "settings.about-dialog.kando-version": "Верзија",
     "settings.about-dialog.kando-backend": "Платформа",
@@ -303,6 +335,8 @@
     "settings.new-collection-name": "Збирка"
   },
   "el": {
+    "settings.general-settings-dialog.alt-click-trigger": "Άνοιγμα μενού με Alt + αριστερό κλικ",
+    "settings.general-settings-dialog.alt-click-trigger-info": "Όταν είναι ενεργό, κρατώντας πατημένο το Alt και κάνοντας αριστερό κλικ οπουδήποτε ανοίγει το πρώτο μενού (ή αυτό που αντιστοιχεί στο Ctrl+Space). Απενεργοποιήστε το αν το Alt + κλικ χρησιμοποιείται από άλλα προγράμματα.",
     "settings.about-dialog.message": "Το Orbit Actions είναι ένα γρήγορο κυκλικό μενού για Windows γραμμένο σε Rust. Είναι fork του έργου ανοιχτού κώδικα Kando του Simon Schneegans και διατηρεί τον τρόπο χειρισμού, τα θέματα και τις μεταφράσεις του.",
     "settings.about-dialog.kando-version": "Έκδοση",
     "settings.about-dialog.kando-backend": "Πλατφόρμα",
@@ -317,6 +351,8 @@
     "settings.new-collection-name": "Συλλογή"
   },
   "tr": {
+    "settings.general-settings-dialog.alt-click-trigger": "Menüyü Alt + sol tık ile aç",
+    "settings.general-settings-dialog.alt-click-trigger-info": "Etkinleştirildiğinde, Alt tuşunu basılı tutup herhangi bir yere sol tıklamak ilk menüyü (veya Ctrl+Boşluk'a atanmış menüyü) açar. Alt + tık başka programlar tarafından kullanılıyorsa bunu kapatın.",
     "settings.about-dialog.message": "Orbit Actions, Rust ile yazılmış, Windows için hızlı bir dairesel menüdür. Simon Schneegans'ın açık kaynaklı Kando projesinin bir fork'udur ve onun kullanım biçimini, temalarını ve çevirilerini korur.",
     "settings.about-dialog.kando-version": "Sürüm",
     "settings.about-dialog.kando-backend": "Platform",
@@ -331,6 +367,8 @@
     "settings.new-collection-name": "Koleksiyon"
   },
   "ia": {
+    "settings.general-settings-dialog.alt-click-trigger": "Aperir le menu con Alt + clic sinistre",
+    "settings.general-settings-dialog.alt-click-trigger-info": "Si activate, tener Alt e facer clic sinistre ubicunque aperi le prime menu (o illo assignate a Ctrl+Spatio). Disactiva lo si Alt + clic es usate per altere programmas.",
     "settings.about-dialog.message": "Orbit Actions es un menu circular rapide pro Windows scribite in Rust. Illo es un fork del projecto de codice aperte Kando de Simon Schneegans e conserva su modo de interaction, su themas e su traductiones.",
     "settings.about-dialog.kando-version": "Version",
     "settings.about-dialog.kando-backend": "Platteforma",
@@ -345,6 +383,8 @@
     "settings.new-collection-name": "Collection"
   },
   "ja": {
+    "settings.general-settings-dialog.alt-click-trigger": "Alt + 左クリックでメニューを開く",
+    "settings.general-settings-dialog.alt-click-trigger-info": "有効にすると、Alt を押しながら任意の場所を左クリックすると最初のメニュー（または Ctrl+Space に割り当てられたメニュー）が開きます。他のプログラムで Alt + クリックを使う場合はオフにしてください。",
     "settings.about-dialog.message": "Orbit Actions は Rust で書かれた Windows 向けの高速な円形メニューです。Simon Schneegans 氏によるオープンソースプロジェクト Kando のフォークで、操作方法・テーマ・翻訳を受け継いでいます。",
     "settings.about-dialog.kando-version": "バージョン",
     "settings.about-dialog.kando-backend": "プラットフォーム",
@@ -359,6 +399,8 @@
     "settings.new-collection-name": "コレクション"
   },
   "ko": {
+    "settings.general-settings-dialog.alt-click-trigger": "Alt + 왼쪽 클릭으로 메뉴 열기",
+    "settings.general-settings-dialog.alt-click-trigger-info": "켜면 Alt 키를 누른 채 아무 곳이나 왼쪽 클릭하면 첫 번째 메뉴(또는 Ctrl+Space에 지정된 메뉴)가 열립니다. 다른 프로그램에서 Alt + 클릭을 사용한다면 끄세요.",
     "settings.about-dialog.message": "Orbit Actions는 Rust로 작성된 Windows용 빠른 원형 메뉴입니다. Simon Schneegans의 오픈 소스 프로젝트 Kando를 포크한 것으로, 조작 방식과 테마, 번역을 그대로 이어받았습니다.",
     "settings.about-dialog.kando-version": "버전",
     "settings.about-dialog.kando-backend": "플랫폼",
@@ -373,6 +415,8 @@
     "settings.new-collection-name": "컬렉션"
   },
   "zh-hans": {
+    "settings.general-settings-dialog.alt-click-trigger": "按 Alt + 左键单击打开菜单",
+    "settings.general-settings-dialog.alt-click-trigger-info": "启用后，按住 Alt 并在任意位置左键单击即可打开第一个菜单（或绑定到 Ctrl+Space 的菜单）。如果其他程序使用 Alt + 单击，请关闭此选项。",
     "settings.about-dialog.message": "Orbit Actions 是一个用 Rust 编写的 Windows 快速环形菜单。它是 Simon Schneegans 的开源项目 Kando 的分支，沿用了其交互方式、主题和翻译。",
     "settings.about-dialog.kando-version": "版本",
     "settings.about-dialog.kando-backend": "平台",
@@ -387,6 +431,8 @@
     "settings.new-collection-name": "合集"
   },
   "zh-hant": {
+    "settings.general-settings-dialog.alt-click-trigger": "按 Alt + 左鍵點擊開啟選單",
+    "settings.general-settings-dialog.alt-click-trigger-info": "啟用後，按住 Alt 並在任意位置左鍵點擊即可開啟第一個選單（或綁定到 Ctrl+Space 的選單）。如果其他程式使用 Alt + 點擊，請關閉此選項。",
     "settings.about-dialog.message": "Orbit Actions 是以 Rust 撰寫的 Windows 快速環形選單。它是 Simon Schneegans 的開源專案 Kando 的分支，沿用了其互動方式、主題與翻譯。",
     "settings.about-dialog.kando-version": "版本",
     "settings.about-dialog.kando-backend": "平台",
@@ -401,6 +447,8 @@
     "settings.new-collection-name": "合集"
   },
   "vi": {
+    "settings.general-settings-dialog.alt-click-trigger": "Mở menu bằng Alt + nhấp chuột trái",
+    "settings.general-settings-dialog.alt-click-trigger-info": "Khi bật, giữ Alt và nhấp chuột trái ở bất kỳ đâu sẽ mở menu đầu tiên (hoặc menu gán với Ctrl+Space). Hãy tắt nếu chương trình khác dùng Alt + nhấp chuột.",
     "settings.about-dialog.message": "Orbit Actions là một menu tròn nhanh dành cho Windows, được viết bằng Rust. Đây là bản fork của dự án mã nguồn mở Kando do Simon Schneegans phát triển, giữ nguyên cách tương tác, giao diện và bản dịch.",
     "settings.about-dialog.kando-version": "Phiên bản",
     "settings.about-dialog.kando-backend": "Nền tảng",
@@ -415,6 +463,8 @@
     "settings.new-collection-name": "Bộ sưu tập"
   },
   "ar": {
+    "settings.general-settings-dialog.alt-click-trigger": "فتح القائمة بـ Alt + النقر الأيسر",
+    "settings.general-settings-dialog.alt-click-trigger-info": "عند التفعيل، يؤدي الضغط مع الاستمرار على Alt والنقر بالزر الأيسر في أي مكان إلى فتح القائمة الأولى (أو القائمة المرتبطة بـ Ctrl+Space). عطّل هذا الخيار إذا كانت برامج أخرى تستخدم Alt + النقر.",
     "settings.about-dialog.message": "Orbit Actions قائمة دائرية سريعة لنظام Windows مكتوبة بلغة Rust. وهي نسخة متفرعة (fork) من مشروع Kando مفتوح المصدر لمؤلفه Simon Schneegans، وتحتفظ بطريقة التفاعل والسمات والترجمات الخاصة به.",
     "settings.about-dialog.kando-version": "الإصدار",
     "settings.about-dialog.kando-backend": "المنصة",
@@ -429,6 +479,8 @@
     "settings.new-collection-name": "مجموعة"
   },
   "fa": {
+    "settings.general-settings-dialog.alt-click-trigger": "باز کردن منو با Alt + کلیک چپ",
+    "settings.general-settings-dialog.alt-click-trigger-info": "اگر فعال باشد، نگه داشتن Alt و کلیک چپ در هر جایی اولین منو (یا منوی متصل به Ctrl+Space) را باز می‌کند. اگر برنامه‌های دیگر از Alt + کلیک استفاده می‌کنند، این گزینه را خاموش کنید.",
     "settings.about-dialog.message": "Orbit Actions یک منوی دایره‌ای سریع برای Windows است که با Rust نوشته شده است. این برنامه انشعابی (fork) از پروژهٔ متن‌باز Kando اثر Simon Schneegans است و شیوهٔ تعامل، پوسته‌ها و ترجمه‌های آن را حفظ کرده است.",
     "settings.about-dialog.kando-version": "نسخه",
     "settings.about-dialog.kando-backend": "سکو",
@@ -443,6 +495,8 @@
     "settings.new-collection-name": "مجموعه"
   },
   "hi": {
+    "settings.general-settings-dialog.alt-click-trigger": "Alt + बायाँ क्लिक से मेनू खोलें",
+    "settings.general-settings-dialog.alt-click-trigger-info": "चालू होने पर, Alt दबाए रखकर कहीं भी बायाँ क्लिक करने से पहला मेनू (या Ctrl+Space से जुड़ा मेनू) खुलता है। यदि Alt + क्लिक अन्य प्रोग्राम उपयोग करते हैं तो इसे बंद करें।",
     "settings.about-dialog.message": "Orbit Actions, Rust में लिखा गया Windows के लिए एक तेज़ गोलाकार मेनू है। यह Simon Schneegans के ओपन-सोर्स प्रोजेक्ट Kando का फ़ोर्क है और उसकी इंटरैक्शन शैली, थीम और अनुवाद बनाए रखता है।",
     "settings.about-dialog.kando-version": "संस्करण",
     "settings.about-dialog.kando-backend": "प्लेटफ़ॉर्म",
@@ -457,6 +511,8 @@
     "settings.new-collection-name": "संग्रह"
   },
   "ta": {
+    "settings.general-settings-dialog.alt-click-trigger": "Alt + இடது கிளிக் மூலம் மெனுவைத் திற",
+    "settings.general-settings-dialog.alt-click-trigger-info": "இயக்கப்பட்டால், Alt-ஐ அழுத்திப் பிடித்து எங்கு வேண்டுமானாலும் இடது கிளிக் செய்தால் முதல் மெனு (அல்லது Ctrl+Space-க்கு ஒதுக்கப்பட்ட மெனு) திறக்கும். Alt + கிளிக்கை வேறு நிரல்கள் பயன்படுத்தினால் இதை அணைக்கவும்.",
     "settings.about-dialog.message": "Orbit Actions என்பது Rust-இல் எழுதப்பட்ட, Windows-க்கான வேகமான வட்ட மெனு. இது Simon Schneegans உருவாக்கிய திறந்த மூல திட்டமான Kando-வின் fork ஆகும்; அதன் இயக்க முறை, தீம்கள் மற்றும் மொழிபெயர்ப்புகளைப் பின்பற்றுகிறது.",
     "settings.about-dialog.kando-version": "பதிப்பு",
     "settings.about-dialog.kando-backend": "தளம்",
