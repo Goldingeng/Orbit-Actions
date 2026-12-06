@@ -284,7 +284,7 @@ pub fn settings() -> Settings {
         pause: f("gesturePauseTimeout", 100.0) as u32,
         fixed_stroke: f("fixedStrokeLength", 0.0),
         center_on_release: b("triggerCenterClickOnKeyRelease", false),
-        alt_click: b("altClick", true),
+        alt_click: b("altClick", false),
         same_shortcut: st("sameShortcutBehavior", "nothing"),
         tray: st("trayIconFlavor", "color"),
         return_pointer: b("returnPointerToMenuOpeningPosition", false),

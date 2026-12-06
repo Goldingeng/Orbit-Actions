@@ -172,14 +172,41 @@ pub fn notify_daemon() {
     send_daemon("--reload");
 }
 
+fn daemon_window() -> windows_sys::Win32::Foundation::HWND {
+    use windows_sys::Win32::UI::WindowsAndMessaging::FindWindowW;
+    let class: Vec<u16> = "orbit-actions".encode_utf16().chain(Some(0)).collect();
+    unsafe { FindWindowW(class.as_ptr(), std::ptr::null()) }
+}
+
+/// Starts orbit-actions.exe (tray icon, hotkeys, menus) next to this program
+/// when it is not running, e.g. after the user chose Quit in the tray menu.
+fn ensure_daemon() {
+    if !daemon_window().is_null() {
+        return;
+    }
+    let exe = data_dir().join("orbit-actions.exe");
+    if !exe.exists() {
+        return;
+    }
+    use std::os::windows::process::CommandExt;
+    const DETACHED_PROCESS: u32 = 0x0000_0008;
+    if std::process::Command::new(exe).creation_flags(DETACHED_PROCESS).spawn().is_ok() {
+        for _ in 0..30 {
+            if !daemon_window().is_null() {
+                break;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(100));
+        }
+    }
+}
+
 pub fn send_daemon(message: &str) {
     use windows_sys::Win32::Foundation::LPARAM;
     use windows_sys::Win32::System::DataExchange::COPYDATASTRUCT;
-    use windows_sys::Win32::UI::WindowsAndMessaging::{FindWindowW, SendMessageW, WM_COPYDATA};
-    let class: Vec<u16> = "orbit-actions".encode_utf16().chain(Some(0)).collect();
+    use windows_sys::Win32::UI::WindowsAndMessaging::{SendMessageW, WM_COPYDATA};
     let text: Vec<u16> = message.encode_utf16().chain(Some(0)).collect();
     unsafe {
-        let hwnd = FindWindowW(class.as_ptr(), std::ptr::null());
+        let hwnd = daemon_window();
         if !hwnd.is_null() {
             let data = COPYDATASTRUCT { dwData: 1, cbData: (text.len() * 2) as u32, lpData: text.as_ptr() as _ };
             SendMessageW(hwnd, WM_COPYDATA, 0, &data as *const _ as LPARAM);
@@ -872,6 +899,7 @@ impl eframe::App for Editor {
 }
 
 fn main() -> eframe::Result {
+    ensure_daemon();
     let icon = icons::svg_image(include_str!("../../assets/brand/app.svg"), 64).map(|img| egui::IconData {
         rgba: img.pixels.iter().flat_map(|c| c.to_srgba_unmultiplied()).collect(),
         width: 64,
