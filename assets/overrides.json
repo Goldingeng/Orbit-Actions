@@ -47,8 +47,9 @@
     "settings.general-settings-dialog.agents": "AI agents",
     "settings.general-settings-dialog.agents-allow": "Let AI agents edit menus and settings",
     "settings.general-settings-dialog.agents-allow-info": "Programs such as Claude can create and change menus through the local API. Only programs of your Windows account on this PC can connect.",
-    "settings.general-settings-dialog.agents-note": "Copy the command for Claude Code and run it in a terminal, or copy the JSON for another agent that supports MCP.",
+    "settings.general-settings-dialog.agents-note": "Copy the command for Claude Code / Codex and run it in a terminal, or copy the JSON for another agent that supports MCP.",
     "settings.general-settings-dialog.agents-copy-command": "Copy command for Claude Code",
+    "settings.general-settings-dialog.agents-copy-codex": "Copy command for Codex",
     "settings.general-settings-dialog.agents-copy-json": "Copy MCP JSON"
   },
   "ru": {
@@ -102,8 +103,9 @@
     "settings.general-settings-dialog.agents": "ИИ-агенты",
     "settings.general-settings-dialog.agents-allow": "Разрешить ИИ-агентам менять меню и настройки",
     "settings.general-settings-dialog.agents-allow-info": "Программы вроде Claude смогут создавать и менять меню через локальный API. Подключиться могут только программы вашей учётной записи Windows на этом компьютере.",
-    "settings.general-settings-dialog.agents-note": "Скопируйте команду для Claude Code и выполните её в терминале или скопируйте JSON для другого агента с поддержкой MCP.",
+    "settings.general-settings-dialog.agents-note": "Скопируйте команду для Claude Code / Codex и выполните её в терминале или скопируйте JSON для другого агента с поддержкой MCP.",
     "settings.general-settings-dialog.agents-copy-command": "Скопировать команду для Claude Code",
+    "settings.general-settings-dialog.agents-copy-codex": "Скопировать команду для Codex",
     "settings.general-settings-dialog.agents-copy-json": "Скопировать JSON для MCP"
   },
   "de": {
@@ -124,8 +126,9 @@
     "settings.general-settings-dialog.agents": "KI-Agenten",
     "settings.general-settings-dialog.agents-allow": "KI-Agenten dürfen Menüs und Einstellungen ändern",
     "settings.general-settings-dialog.agents-allow-info": "Programme wie Claude können über die lokale API Menüs erstellen und ändern. Nur Programme Ihres Windows-Kontos auf diesem PC können sich verbinden.",
-    "settings.general-settings-dialog.agents-note": "Kopieren Sie den Befehl für Claude Code und führen Sie ihn in einem Terminal aus, oder kopieren Sie das JSON für einen anderen Agenten mit MCP-Unterstützung.",
+    "settings.general-settings-dialog.agents-note": "Kopieren Sie den Befehl für Claude Code / Codex und führen Sie ihn in einem Terminal aus, oder kopieren Sie das JSON für einen anderen Agenten mit MCP-Unterstützung.",
     "settings.general-settings-dialog.agents-copy-command": "Befehl für Claude Code kopieren",
+    "settings.general-settings-dialog.agents-copy-codex": "Befehl für Codex kopieren",
     "settings.general-settings-dialog.agents-copy-json": "MCP-JSON kopieren"
   },
   "fr": {
@@ -146,8 +149,9 @@
     "settings.general-settings-dialog.agents": "Agents IA",
     "settings.general-settings-dialog.agents-allow": "Autoriser les agents IA à modifier les menus et les paramètres",
     "settings.general-settings-dialog.agents-allow-info": "Des programmes comme Claude peuvent créer et modifier des menus via l'API locale. Seuls les programmes de votre compte Windows sur ce PC peuvent se connecter.",
-    "settings.general-settings-dialog.agents-note": "Copiez la commande pour Claude Code et exécutez-la dans un terminal, ou copiez le JSON pour un autre agent compatible MCP.",
+    "settings.general-settings-dialog.agents-note": "Copiez la commande pour Claude Code / Codex et exécutez-la dans un terminal, ou copiez le JSON pour un autre agent compatible MCP.",
     "settings.general-settings-dialog.agents-copy-command": "Copier la commande pour Claude Code",
+    "settings.general-settings-dialog.agents-copy-codex": "Copier la commande pour Codex",
     "settings.general-settings-dialog.agents-copy-json": "Copier le JSON MCP"
   },
   "es": {
@@ -168,8 +172,9 @@
     "settings.general-settings-dialog.agents": "Agentes de IA",
     "settings.general-settings-dialog.agents-allow": "Permitir que los agentes de IA cambien los menús y los ajustes",
     "settings.general-settings-dialog.agents-allow-info": "Programas como Claude pueden crear y cambiar menús mediante la API local. Solo pueden conectarse los programas de tu cuenta de Windows en este PC.",
-    "settings.general-settings-dialog.agents-note": "Copia el comando para Claude Code y ejecútalo en una terminal, o copia el JSON para otro agente compatible con MCP.",
+    "settings.general-settings-dialog.agents-note": "Copia el comando para Claude Code / Codex y ejecútalo en una terminal, o copia el JSON para otro agente compatible con MCP.",
     "settings.general-settings-dialog.agents-copy-command": "Copiar el comando para Claude Code",
+    "settings.general-settings-dialog.agents-copy-codex": "Copiar el comando para Codex",
     "settings.general-settings-dialog.agents-copy-json": "Copiar el JSON de MCP"
   },
   "it": {
@@ -190,8 +195,9 @@
     "settings.general-settings-dialog.agents": "Agenti IA",
     "settings.general-settings-dialog.agents-allow": "Consenti agli agenti IA di modificare menu e impostazioni",
     "settings.general-settings-dialog.agents-allow-info": "Programmi come Claude possono creare e modificare i menu tramite l'API locale. Possono connettersi solo i programmi del tuo account Windows su questo PC.",
-    "settings.general-settings-dialog.agents-note": "Copia il comando per Claude Code ed eseguilo in un terminale, oppure copia il JSON per un altro agente che supporta MCP.",
+    "settings.general-settings-dialog.agents-note": "Copia il comando per Claude Code / Codex ed eseguilo in un terminale, oppure copia il JSON per un altro agente che supporta MCP.",
     "settings.general-settings-dialog.agents-copy-command": "Copia il comando per Claude Code",
+    "settings.general-settings-dialog.agents-copy-codex": "Copia il comando per Codex",
     "settings.general-settings-dialog.agents-copy-json": "Copia il JSON MCP"
   },
   "pt": {
@@ -212,8 +218,9 @@
     "settings.general-settings-dialog.agents": "Agentes de IA",
     "settings.general-settings-dialog.agents-allow": "Permitir que agentes de IA alterem menus e definições",
     "settings.general-settings-dialog.agents-allow-info": "Programas como o Claude podem criar e alterar menus através da API local. Só se podem ligar programas da sua conta do Windows neste PC.",
-    "settings.general-settings-dialog.agents-note": "Copie o comando para o Claude Code e execute-o num terminal, ou copie o JSON para outro agente compatível com MCP.",
+    "settings.general-settings-dialog.agents-note": "Copie o comando para o Claude Code / Codex e execute-o num terminal, ou copie o JSON para outro agente compatível com MCP.",
     "settings.general-settings-dialog.agents-copy-command": "Copiar o comando para o Claude Code",
+    "settings.general-settings-dialog.agents-copy-codex": "Copiar o comando para o Codex",
     "settings.general-settings-dialog.agents-copy-json": "Copiar o JSON do MCP"
   },
   "pt-br": {
@@ -234,8 +241,9 @@
     "settings.general-settings-dialog.agents": "Agentes de IA",
     "settings.general-settings-dialog.agents-allow": "Permitir que agentes de IA alterem menus e configurações",
     "settings.general-settings-dialog.agents-allow-info": "Programas como o Claude podem criar e alterar menus pela API local. Somente programas da sua conta do Windows neste PC podem se conectar.",
-    "settings.general-settings-dialog.agents-note": "Copie o comando para o Claude Code e execute-o em um terminal, ou copie o JSON para outro agente compatível com MCP.",
+    "settings.general-settings-dialog.agents-note": "Copie o comando para o Claude Code / Codex e execute-o em um terminal, ou copie o JSON para outro agente compatível com MCP.",
     "settings.general-settings-dialog.agents-copy-command": "Copiar o comando para o Claude Code",
+    "settings.general-settings-dialog.agents-copy-codex": "Copiar o comando para o Codex",
     "settings.general-settings-dialog.agents-copy-json": "Copiar o JSON do MCP"
   },
   "nl": {
@@ -256,8 +264,9 @@
     "settings.general-settings-dialog.agents": "AI-agents",
     "settings.general-settings-dialog.agents-allow": "AI-agents menu's en instellingen laten wijzigen",
     "settings.general-settings-dialog.agents-allow-info": "Programma's zoals Claude kunnen via de lokale API menu's maken en wijzigen. Alleen programma's van je Windows-account op deze pc kunnen verbinding maken.",
-    "settings.general-settings-dialog.agents-note": "Kopieer de opdracht voor Claude Code en voer die uit in een terminal, of kopieer de JSON voor een andere agent die MCP ondersteunt.",
+    "settings.general-settings-dialog.agents-note": "Kopieer de opdracht voor Claude Code / Codex en voer die uit in een terminal, of kopieer de JSON voor een andere agent die MCP ondersteunt.",
     "settings.general-settings-dialog.agents-copy-command": "Opdracht voor Claude Code kopiëren",
+    "settings.general-settings-dialog.agents-copy-codex": "Opdracht voor Codex kopiëren",
     "settings.general-settings-dialog.agents-copy-json": "MCP-JSON kopiëren"
   },
   "da": {
@@ -278,8 +287,9 @@
     "settings.general-settings-dialog.agents": "AI-agenter",
     "settings.general-settings-dialog.agents-allow": "Lad AI-agenter ændre menuer og indstillinger",
     "settings.general-settings-dialog.agents-allow-info": "Programmer som Claude kan oprette og ændre menuer via den lokale API. Kun programmer fra din Windows-konto på denne pc kan oprette forbindelse.",
-    "settings.general-settings-dialog.agents-note": "Kopiér kommandoen til Claude Code og kør den i en terminal, eller kopiér JSON til en anden agent, der understøtter MCP.",
+    "settings.general-settings-dialog.agents-note": "Kopiér kommandoen til Claude Code / Codex og kør den i en terminal, eller kopiér JSON til en anden agent, der understøtter MCP.",
     "settings.general-settings-dialog.agents-copy-command": "Kopiér kommandoen til Claude Code",
+    "settings.general-settings-dialog.agents-copy-codex": "Kopiér kommandoen til Codex",
     "settings.general-settings-dialog.agents-copy-json": "Kopiér MCP-JSON"
   },
   "nb-no": {
@@ -300,8 +310,9 @@
     "settings.general-settings-dialog.agents": "KI-agenter",
     "settings.general-settings-dialog.agents-allow": "La KI-agenter endre menyer og innstillinger",
     "settings.general-settings-dialog.agents-allow-info": "Programmer som Claude kan opprette og endre menyer via det lokale API-et. Bare programmer fra Windows-kontoen din på denne PC-en kan koble til.",
-    "settings.general-settings-dialog.agents-note": "Kopier kommandoen for Claude Code og kjør den i en terminal, eller kopier JSON for en annen agent som støtter MCP.",
+    "settings.general-settings-dialog.agents-note": "Kopier kommandoen for Claude Code / Codex og kjør den i en terminal, eller kopier JSON for en annen agent som støtter MCP.",
     "settings.general-settings-dialog.agents-copy-command": "Kopier kommandoen for Claude Code",
+    "settings.general-settings-dialog.agents-copy-codex": "Kopier kommandoen for Codex",
     "settings.general-settings-dialog.agents-copy-json": "Kopier MCP-JSON"
   },
   "fi": {
@@ -322,8 +333,9 @@
     "settings.general-settings-dialog.agents": "Tekoälyagentit",
     "settings.general-settings-dialog.agents-allow": "Salli tekoälyagenttien muuttaa valikoita ja asetuksia",
     "settings.general-settings-dialog.agents-allow-info": "Claude ja muut vastaavat ohjelmat voivat luoda ja muuttaa valikoita paikallisen rajapinnan kautta. Vain oman Windows-tilisi ohjelmat tällä tietokoneella voivat muodostaa yhteyden.",
-    "settings.general-settings-dialog.agents-note": "Kopioi komento Claude Codea varten ja suorita se päätteessä, tai kopioi JSON toiselle MCP:tä tukevalle agentille.",
+    "settings.general-settings-dialog.agents-note": "Kopioi komento Claude Codea tai Codexia varten ja suorita se päätteessä, tai kopioi JSON toiselle MCP:tä tukevalle agentille.",
     "settings.general-settings-dialog.agents-copy-command": "Kopioi komento Claude Codelle",
+    "settings.general-settings-dialog.agents-copy-codex": "Kopioi komento Codexille",
     "settings.general-settings-dialog.agents-copy-json": "Kopioi MCP-JSON"
   },
   "pl": {
@@ -344,8 +356,9 @@
     "settings.general-settings-dialog.agents": "Agenci AI",
     "settings.general-settings-dialog.agents-allow": "Pozwól agentom AI zmieniać menu i ustawienia",
     "settings.general-settings-dialog.agents-allow-info": "Programy takie jak Claude mogą tworzyć i zmieniać menu przez lokalne API. Połączyć się mogą tylko programy z Twojego konta Windows na tym komputerze.",
-    "settings.general-settings-dialog.agents-note": "Skopiuj polecenie dla Claude Code i uruchom je w terminalu albo skopiuj JSON dla innego agenta z obsługą MCP.",
+    "settings.general-settings-dialog.agents-note": "Skopiuj polecenie dla Claude Code / Codex i uruchom je w terminalu albo skopiuj JSON dla innego agenta z obsługą MCP.",
     "settings.general-settings-dialog.agents-copy-command": "Kopiuj polecenie dla Claude Code",
+    "settings.general-settings-dialog.agents-copy-codex": "Kopiuj polecenie dla Codex",
     "settings.general-settings-dialog.agents-copy-json": "Kopiuj JSON dla MCP"
   },
   "cs": {
@@ -366,8 +379,9 @@
     "settings.general-settings-dialog.agents": "Agenti AI",
     "settings.general-settings-dialog.agents-allow": "Povolit agentům AI měnit nabídky a nastavení",
     "settings.general-settings-dialog.agents-allow-info": "Programy jako Claude mohou vytvářet a měnit nabídky přes místní API. Připojit se mohou jen programy vašeho účtu Windows na tomto počítači.",
-    "settings.general-settings-dialog.agents-note": "Zkopírujte příkaz pro Claude Code a spusťte ho v terminálu, nebo zkopírujte JSON pro jiného agenta s podporou MCP.",
+    "settings.general-settings-dialog.agents-note": "Zkopírujte příkaz pro Claude Code / Codex a spusťte ho v terminálu, nebo zkopírujte JSON pro jiného agenta s podporou MCP.",
     "settings.general-settings-dialog.agents-copy-command": "Kopírovat příkaz pro Claude Code",
+    "settings.general-settings-dialog.agents-copy-codex": "Kopírovat příkaz pro Codex",
     "settings.general-settings-dialog.agents-copy-json": "Kopírovat JSON pro MCP"
   },
   "lt": {
@@ -388,8 +402,9 @@
     "settings.general-settings-dialog.agents": "DI agentai",
     "settings.general-settings-dialog.agents-allow": "Leisti DI agentams keisti meniu ir nustatymus",
     "settings.general-settings-dialog.agents-allow-info": "Tokios programos kaip Claude gali kurti ir keisti meniu per vietinę API. Prisijungti gali tik jūsų „Windows“ paskyros programos šiame kompiuteryje.",
-    "settings.general-settings-dialog.agents-note": "Nukopijuokite komandą, skirtą Claude Code, ir paleiskite ją terminale arba nukopijuokite JSON kitam MCP palaikančiam agentui.",
+    "settings.general-settings-dialog.agents-note": "Nukopijuokite komandą, skirtą Claude Code / Codex, ir paleiskite ją terminale arba nukopijuokite JSON kitam MCP palaikančiam agentui.",
     "settings.general-settings-dialog.agents-copy-command": "Kopijuoti komandą, skirtą Claude Code",
+    "settings.general-settings-dialog.agents-copy-codex": "Kopijuoti komandą, skirtą Codex",
     "settings.general-settings-dialog.agents-copy-json": "Kopijuoti MCP JSON"
   },
   "uk": {
@@ -410,8 +425,9 @@
     "settings.general-settings-dialog.agents": "ШІ-агенти",
     "settings.general-settings-dialog.agents-allow": "Дозволити ШІ-агентам змінювати меню та налаштування",
     "settings.general-settings-dialog.agents-allow-info": "Програми на кшталт Claude зможуть створювати й змінювати меню через локальний API. Підключитися можуть лише програми вашого облікового запису Windows на цьому комп'ютері.",
-    "settings.general-settings-dialog.agents-note": "Скопіюйте команду для Claude Code і виконайте її в терміналі або скопіюйте JSON для іншого агента з підтримкою MCP.",
+    "settings.general-settings-dialog.agents-note": "Скопіюйте команду для Claude Code / Codex і виконайте її в терміналі або скопіюйте JSON для іншого агента з підтримкою MCP.",
     "settings.general-settings-dialog.agents-copy-command": "Скопіювати команду для Claude Code",
+    "settings.general-settings-dialog.agents-copy-codex": "Скопіювати команду для Codex",
     "settings.general-settings-dialog.agents-copy-json": "Скопіювати JSON для MCP"
   },
   "sr": {
@@ -432,8 +448,9 @@
     "settings.general-settings-dialog.agents": "AI агенти",
     "settings.general-settings-dialog.agents-allow": "Дозволи AI агентима да мењају меније и подешавања",
     "settings.general-settings-dialog.agents-allow-info": "Програми као што је Claude могу да праве и мењају меније преко локалног API-ја. Могу да се повежу само програми вашег Windows налога на овом рачунару.",
-    "settings.general-settings-dialog.agents-note": "Копирајте команду за Claude Code и покрените је у терминалу или копирајте JSON за другог агента који подржава MCP.",
+    "settings.general-settings-dialog.agents-note": "Копирајте команду за Claude Code / Codex и покрените је у терминалу или копирајте JSON за другог агента који подржава MCP.",
     "settings.general-settings-dialog.agents-copy-command": "Копирај команду за Claude Code",
+    "settings.general-settings-dialog.agents-copy-codex": "Копирај команду за Codex",
     "settings.general-settings-dialog.agents-copy-json": "Копирај MCP JSON"
   },
   "el": {
@@ -454,8 +471,9 @@
     "settings.general-settings-dialog.agents": "Πράκτορες AI",
     "settings.general-settings-dialog.agents-allow": "Να επιτρέπεται σε πράκτορες AI να αλλάζουν μενού και ρυθμίσεις",
     "settings.general-settings-dialog.agents-allow-info": "Προγράμματα όπως το Claude μπορούν να δημιουργούν και να αλλάζουν μενού μέσω του τοπικού API. Μπορούν να συνδεθούν μόνο προγράμματα του λογαριασμού σας Windows σε αυτόν τον υπολογιστή.",
-    "settings.general-settings-dialog.agents-note": "Αντιγράψτε την εντολή για το Claude Code και εκτελέστε την σε ένα τερματικό ή αντιγράψτε το JSON για άλλον πράκτορα που υποστηρίζει MCP.",
+    "settings.general-settings-dialog.agents-note": "Αντιγράψτε την εντολή για το Claude Code / Codex και εκτελέστε την σε ένα τερματικό ή αντιγράψτε το JSON για άλλον πράκτορα που υποστηρίζει MCP.",
     "settings.general-settings-dialog.agents-copy-command": "Αντιγραφή εντολής για το Claude Code",
+    "settings.general-settings-dialog.agents-copy-codex": "Αντιγραφή εντολής για το Codex",
     "settings.general-settings-dialog.agents-copy-json": "Αντιγραφή JSON για MCP"
   },
   "tr": {
@@ -476,8 +494,9 @@
     "settings.general-settings-dialog.agents": "Yapay zekâ ajanları",
     "settings.general-settings-dialog.agents-allow": "Yapay zekâ ajanlarının menüleri ve ayarları değiştirmesine izin ver",
     "settings.general-settings-dialog.agents-allow-info": "Claude gibi programlar yerel API üzerinden menü oluşturabilir ve değiştirebilir. Yalnızca bu bilgisayardaki Windows hesabınızın programları bağlanabilir.",
-    "settings.general-settings-dialog.agents-note": "Claude Code komutunu kopyalayıp bir terminalde çalıştırın veya MCP destekleyen başka bir ajan için JSON'u kopyalayın.",
+    "settings.general-settings-dialog.agents-note": "Claude Code / Codex komutunu kopyalayıp bir terminalde çalıştırın veya MCP destekleyen başka bir ajan için JSON'u kopyalayın.",
     "settings.general-settings-dialog.agents-copy-command": "Claude Code komutunu kopyala",
+    "settings.general-settings-dialog.agents-copy-codex": "Codex komutunu kopyala",
     "settings.general-settings-dialog.agents-copy-json": "MCP JSON'unu kopyala"
   },
   "ia": {
@@ -498,8 +517,9 @@
     "settings.general-settings-dialog.agents": "Agentes de IA",
     "settings.general-settings-dialog.agents-allow": "Permitter al agentes de IA modificar menus e configurationes",
     "settings.general-settings-dialog.agents-allow-info": "Programmas como Claude pote crear e modificar menus per le API local. Solmente programmas de tu conto Windows sur iste PC pote connecter se.",
-    "settings.general-settings-dialog.agents-note": "Copia le commando pro Claude Code e exeque lo in un terminal, o copia le JSON pro un altere agente que supporta MCP.",
+    "settings.general-settings-dialog.agents-note": "Copia le commando pro Claude Code / Codex e exeque lo in un terminal, o copia le JSON pro un altere agente que supporta MCP.",
     "settings.general-settings-dialog.agents-copy-command": "Copiar le commando pro Claude Code",
+    "settings.general-settings-dialog.agents-copy-codex": "Copiar le commando pro Codex",
     "settings.general-settings-dialog.agents-copy-json": "Copiar le JSON de MCP"
   },
   "ja": {
@@ -520,8 +540,9 @@
     "settings.general-settings-dialog.agents": "AI エージェント",
     "settings.general-settings-dialog.agents-allow": "AI エージェントにメニューと設定の変更を許可する",
     "settings.general-settings-dialog.agents-allow-info": "Claude などのプログラムが、ローカル API を通じてメニューを作成・変更できます。接続できるのは、この PC のあなたの Windows アカウントのプログラムだけです。",
-    "settings.general-settings-dialog.agents-note": "Claude Code 用のコマンドをコピーしてターミナルで実行するか、MCP に対応した別のエージェント用の JSON をコピーしてください。",
+    "settings.general-settings-dialog.agents-note": "Claude Code / Codex 用のコマンドをコピーしてターミナルで実行するか、MCP に対応した別のエージェント用の JSON をコピーしてください。",
     "settings.general-settings-dialog.agents-copy-command": "Claude Code 用コマンドをコピー",
+    "settings.general-settings-dialog.agents-copy-codex": "Codex 用コマンドをコピー",
     "settings.general-settings-dialog.agents-copy-json": "MCP の JSON をコピー"
   },
   "ko": {
@@ -542,8 +563,9 @@
     "settings.general-settings-dialog.agents": "AI 에이전트",
     "settings.general-settings-dialog.agents-allow": "AI 에이전트가 메뉴와 설정을 변경하도록 허용",
     "settings.general-settings-dialog.agents-allow-info": "Claude 같은 프로그램이 로컬 API를 통해 메뉴를 만들고 변경할 수 있습니다. 이 PC에서 내 Windows 계정의 프로그램만 연결할 수 있습니다.",
-    "settings.general-settings-dialog.agents-note": "Claude Code용 명령을 복사해 터미널에서 실행하거나, MCP를 지원하는 다른 에이전트용 JSON을 복사하세요.",
+    "settings.general-settings-dialog.agents-note": "Claude Code / Codex용 명령을 복사해 터미널에서 실행하거나, MCP를 지원하는 다른 에이전트용 JSON을 복사하세요.",
     "settings.general-settings-dialog.agents-copy-command": "Claude Code용 명령 복사",
+    "settings.general-settings-dialog.agents-copy-codex": "Codex용 명령 복사",
     "settings.general-settings-dialog.agents-copy-json": "MCP JSON 복사"
   },
   "zh-hans": {
@@ -564,8 +586,9 @@
     "settings.general-settings-dialog.agents": "AI 智能体",
     "settings.general-settings-dialog.agents-allow": "允许 AI 智能体修改菜单和设置",
     "settings.general-settings-dialog.agents-allow-info": "Claude 等程序可以通过本地 API 创建和修改菜单。只有此电脑上您的 Windows 帐户的程序才能连接。",
-    "settings.general-settings-dialog.agents-note": "复制用于 Claude Code 的命令并在终端中运行，或复制 JSON 用于其他支持 MCP 的智能体。",
+    "settings.general-settings-dialog.agents-note": "复制用于 Claude Code / Codex 的命令并在终端中运行，或复制 JSON 用于其他支持 MCP 的智能体。",
     "settings.general-settings-dialog.agents-copy-command": "复制用于 Claude Code 的命令",
+    "settings.general-settings-dialog.agents-copy-codex": "复制用于 Codex 的命令",
     "settings.general-settings-dialog.agents-copy-json": "复制 MCP JSON"
   },
   "zh-hant": {
@@ -586,8 +609,9 @@
     "settings.general-settings-dialog.agents": "AI 代理",
     "settings.general-settings-dialog.agents-allow": "允許 AI 代理變更選單和設定",
     "settings.general-settings-dialog.agents-allow-info": "Claude 等程式可以透過本機 API 建立和變更選單。只有這台電腦上您的 Windows 帳戶的程式才能連線。",
-    "settings.general-settings-dialog.agents-note": "複製用於 Claude Code 的命令並在終端機中執行，或複製 JSON 用於其他支援 MCP 的代理。",
+    "settings.general-settings-dialog.agents-note": "複製用於 Claude Code / Codex 的命令並在終端機中執行，或複製 JSON 用於其他支援 MCP 的代理。",
     "settings.general-settings-dialog.agents-copy-command": "複製用於 Claude Code 的命令",
+    "settings.general-settings-dialog.agents-copy-codex": "複製用於 Codex 的命令",
     "settings.general-settings-dialog.agents-copy-json": "複製 MCP JSON"
   },
   "vi": {
@@ -608,8 +632,9 @@
     "settings.general-settings-dialog.agents": "Tác nhân AI",
     "settings.general-settings-dialog.agents-allow": "Cho phép tác nhân AI thay đổi menu và cài đặt",
     "settings.general-settings-dialog.agents-allow-info": "Các chương trình như Claude có thể tạo và thay đổi menu qua API cục bộ. Chỉ các chương trình thuộc tài khoản Windows của bạn trên máy này mới kết nối được.",
-    "settings.general-settings-dialog.agents-note": "Sao chép lệnh cho Claude Code và chạy trong terminal, hoặc sao chép JSON cho tác nhân khác có hỗ trợ MCP.",
+    "settings.general-settings-dialog.agents-note": "Sao chép lệnh cho Claude Code / Codex và chạy trong terminal, hoặc sao chép JSON cho tác nhân khác có hỗ trợ MCP.",
     "settings.general-settings-dialog.agents-copy-command": "Sao chép lệnh cho Claude Code",
+    "settings.general-settings-dialog.agents-copy-codex": "Sao chép lệnh cho Codex",
     "settings.general-settings-dialog.agents-copy-json": "Sao chép JSON của MCP"
   },
   "ar": {
@@ -630,8 +655,9 @@
     "settings.general-settings-dialog.agents": "وكلاء الذكاء الاصطناعي",
     "settings.general-settings-dialog.agents-allow": "السماح لوكلاء الذكاء الاصطناعي بتغيير القوائم والإعدادات",
     "settings.general-settings-dialog.agents-allow-info": "يمكن لبرامج مثل Claude إنشاء القوائم وتغييرها عبر واجهة API المحلية. لا يمكن الاتصال إلا لبرامج حساب Windows الخاص بك على هذا الكمبيوتر.",
-    "settings.general-settings-dialog.agents-note": "انسخ الأمر الخاص بـ Claude Code وشغّله في الطرفية، أو انسخ JSON لوكيل آخر يدعم MCP.",
+    "settings.general-settings-dialog.agents-note": "انسخ الأمر الخاص بـ Claude Code / Codex وشغّله في الطرفية، أو انسخ JSON لوكيل آخر يدعم MCP.",
     "settings.general-settings-dialog.agents-copy-command": "نسخ الأمر لـ Claude Code",
+    "settings.general-settings-dialog.agents-copy-codex": "نسخ الأمر لـ Codex",
     "settings.general-settings-dialog.agents-copy-json": "نسخ JSON الخاص بـ MCP"
   },
   "fa": {
@@ -652,8 +678,9 @@
     "settings.general-settings-dialog.agents": "عامل‌های هوش مصنوعی",
     "settings.general-settings-dialog.agents-allow": "اجازه به عامل‌های هوش مصنوعی برای تغییر منوها و تنظیمات",
     "settings.general-settings-dialog.agents-allow-info": "برنامه‌هایی مانند Claude می‌توانند از طریق API محلی منو بسازند و تغییر دهند. فقط برنامه‌های حساب Windows شما در این رایانه می‌توانند وصل شوند.",
-    "settings.general-settings-dialog.agents-note": "دستور مربوط به Claude Code را کپی و در ترمینال اجرا کنید، یا JSON را برای عامل دیگری که از MCP پشتیبانی می‌کند کپی کنید.",
+    "settings.general-settings-dialog.agents-note": "دستور مربوط به Claude Code / Codex را کپی و در ترمینال اجرا کنید، یا JSON را برای عامل دیگری که از MCP پشتیبانی می‌کند کپی کنید.",
     "settings.general-settings-dialog.agents-copy-command": "کپی دستور برای Claude Code",
+    "settings.general-settings-dialog.agents-copy-codex": "کپی دستور برای Codex",
     "settings.general-settings-dialog.agents-copy-json": "کپی JSON مربوط به MCP"
   },
   "hi": {
@@ -674,8 +701,9 @@
     "settings.general-settings-dialog.agents": "AI एजेंट",
     "settings.general-settings-dialog.agents-allow": "AI एजेंट को मेन्यू और सेटिंग बदलने दें",
     "settings.general-settings-dialog.agents-allow-info": "Claude जैसे प्रोग्राम लोकल API से मेन्यू बना और बदल सकते हैं। इस PC पर केवल आपके Windows खाते के प्रोग्राम ही जुड़ सकते हैं।",
-    "settings.general-settings-dialog.agents-note": "Claude Code के लिए कमांड कॉपी करके टर्मिनल में चलाएँ, या MCP का समर्थन करने वाले किसी दूसरे एजेंट के लिए JSON कॉपी करें।",
+    "settings.general-settings-dialog.agents-note": "Claude Code / Codex के लिए कमांड कॉपी करके टर्मिनल में चलाएँ, या MCP का समर्थन करने वाले किसी दूसरे एजेंट के लिए JSON कॉपी करें।",
     "settings.general-settings-dialog.agents-copy-command": "Claude Code के लिए कमांड कॉपी करें",
+    "settings.general-settings-dialog.agents-copy-codex": "Codex के लिए कमांड कॉपी करें",
     "settings.general-settings-dialog.agents-copy-json": "MCP JSON कॉपी करें"
   },
   "ta": {
@@ -696,8 +724,9 @@
     "settings.general-settings-dialog.agents": "AI முகவர்கள்",
     "settings.general-settings-dialog.agents-allow": "மெனுக்களையும் அமைப்புகளையும் மாற்ற AI முகவர்களை அனுமதி",
     "settings.general-settings-dialog.agents-allow-info": "Claude போன்ற நிரல்கள் உள்ளூர் API மூலம் மெனுக்களை உருவாக்கி மாற்றலாம். இந்தக் கணினியில் உங்கள் Windows கணக்கின் நிரல்கள் மட்டுமே இணைய முடியும்.",
-    "settings.general-settings-dialog.agents-note": "Claude Code-க்கான கட்டளையை நகலெடுத்து முனையத்தில் இயக்கவும், அல்லது MCP-ஐ ஆதரிக்கும் வேறு முகவருக்கு JSON-ஐ நகலெடுக்கவும்.",
+    "settings.general-settings-dialog.agents-note": "Claude Code / Codex-க்கான கட்டளையை நகலெடுத்து முனையத்தில் இயக்கவும், அல்லது MCP-ஐ ஆதரிக்கும் வேறு முகவருக்கு JSON-ஐ நகலெடுக்கவும்.",
     "settings.general-settings-dialog.agents-copy-command": "Claude Code-க்கான கட்டளையை நகலெடு",
+    "settings.general-settings-dialog.agents-copy-codex": "Codex-க்கான கட்டளையை நகலெடு",
     "settings.general-settings-dialog.agents-copy-json": "MCP JSON-ஐ நகலெடு"
   },
   "kab": {

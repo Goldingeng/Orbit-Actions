@@ -211,10 +211,11 @@ Menus and settings are stored in `menus.json` and `config.json` next to the prog
 
 AI agents such as Claude can build menus for you: create and change menus, items, actions, shortcuts, conditions, collections, themes and settings, find icons and installed programs, look at a picture of the result and undo their changes. The API is a local [MCP](https://modelcontextprotocol.io) server inside `orbit-actions.exe`.
 
-Connect Claude Code with one command, or copy it from Settings → General settings → AI agents:
+Connect Claude Code or Codex with one command, or copy it from Settings → General settings → AI agents:
 
 ```
-claude mcp add --scope user orbit-actions -- "%LOCALAPPDATA%\Orbit Actions\orbit-actions.exe" mcp
+claude mcp add --scope user orbit-actions "--" "%LOCALAPPDATA%\Orbit Actions\orbit-actions.exe" mcp
+codex mcp add orbit-actions "--" "%LOCALAPPDATA%\Orbit Actions\orbit-actions.exe" mcp
 ```
 
 In PowerShell write `$env:LOCALAPPDATA` instead of `%LOCALAPPDATA%`. Other agents take the same thing as JSON, with the full path to the exe:
@@ -225,12 +226,16 @@ In PowerShell write `$env:LOCALAPPDATA` instead of `%LOCALAPPDATA%`. Other agent
 
 Then ask for what you need, for example "make a menu for Photoshop on Ctrl+Shift+Space". Changes are saved and work at once, also while the settings window is open.
 
-Scripts can call the same tools without MCP. The arguments are JSON, `-` reads them from standard input:
+Scripts can call the same tools without MCP. The arguments are JSON, a file with JSON, or `-` for standard input. `--out` saves the answer to a file:
 
 ```
+orbit-actions.exe help
 orbit-actions.exe call list_menus
-type menu.json | orbit-actions.exe call create_menu -
+orbit-actions.exe call create_menu menu.json
+orbit-actions.exe call preview_menu preview.json --out preview.png
 ```
+
+An agent that can run commands on your PC can also find this by itself: [`AGENTS.md`](docs/AGENTS.md) next to the program explains it.
 
 | Tools | What they do |
 |---|---|

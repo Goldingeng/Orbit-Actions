@@ -211,10 +211,11 @@ node tools\charts.js
 
 ИИ-агенты вроде Claude могут собирать меню за вас: создавать и менять меню, пункты, действия, сочетания клавиш, условия, наборы, темы и настройки, искать иконки и установленные программы, смотреть картинку результата и отменять свои изменения. API - это локальный сервер [MCP](https://modelcontextprotocol.io) внутри `orbit-actions.exe`.
 
-Claude Code подключается одной командой, её же можно скопировать в окне настроек: Общие настройки → ИИ-агенты.
+Claude Code или Codex подключается одной командой, её же можно скопировать в окне настроек: Общие настройки → ИИ-агенты.
 
 ```
-claude mcp add --scope user orbit-actions -- "%LOCALAPPDATA%\Orbit Actions\orbit-actions.exe" mcp
+claude mcp add --scope user orbit-actions "--" "%LOCALAPPDATA%\Orbit Actions\orbit-actions.exe" mcp
+codex mcp add orbit-actions "--" "%LOCALAPPDATA%\Orbit Actions\orbit-actions.exe" mcp
 ```
 
 В PowerShell вместо `%LOCALAPPDATA%` пишите `$env:LOCALAPPDATA`. Другим агентам нужно то же самое в виде JSON с полным путём к exe:
@@ -225,12 +226,16 @@ claude mcp add --scope user orbit-actions -- "%LOCALAPPDATA%\Orbit Actions\orbit
 
 Дальше просто попросите, например: «сделай меню для Photoshop на Ctrl+Shift+Space». Изменения сохраняются и работают сразу, даже если открыто окно настроек.
 
-Скрипты могут вызывать те же инструменты без MCP. Аргументы передаются в JSON, `-` читает их из стандартного ввода:
+Скрипты могут вызывать те же инструменты без MCP. Аргументы - это JSON, файл с JSON или `-` для стандартного ввода. `--out` сохраняет ответ в файл:
 
 ```
+orbit-actions.exe help
 orbit-actions.exe call list_menus
-type menu.json | orbit-actions.exe call create_menu -
+orbit-actions.exe call create_menu menu.json
+orbit-actions.exe call preview_menu preview.json --out preview.png
 ```
+
+Агент, который может выполнять команды на вашем компьютере, разберётся и сам: рядом с программой лежит [`AGENTS.md`](docs/AGENTS.md) с описанием.
 
 | Инструменты | Что делают |
 |---|---|

@@ -1,6 +1,6 @@
 ﻿#define AppName "Orbit Actions"
 #ifndef AppVersion
-  #define AppVersion "0.1.11"
+  #define AppVersion "0.1.12"
 #endif
 #ifndef Target
   #define Target "..\target"
@@ -11,6 +11,7 @@ AppId={{BFC41669-E4D9-4F11-ACB8-FE1300DCDD10}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
+AppComments=AI agents: read AGENTS.md in the install folder or run orbit-actions.exe help. Menus are changed through its API and MCP server.
 AppPublisher=Goldingeng
 AppPublisherURL=https://github.com/Goldingeng/Orbit-Actions
 AppSupportURL=https://github.com/Goldingeng/Orbit-Actions/issues
@@ -59,6 +60,7 @@ Source: "{#Target}\release\orbit-actions.exe"; DestDir: "{app}"; Check: IsX64OS;
 Source: "{#Target}\release\orbit-actions-settings.exe"; DestDir: "{app}"; Check: IsX64OS; Flags: ignoreversion
 Source: "{#Target}\i686-pc-windows-msvc\release\orbit-actions.exe"; DestDir: "{app}"; Check: IsPlainX86; Flags: ignoreversion
 Source: "{#Target}\i686-pc-windows-msvc\release\orbit-actions-settings.exe"; DestDir: "{app}"; Check: IsPlainX86; Flags: ignoreversion
+Source: "..\docs\AGENTS.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\THIRD_PARTY.md"; DestDir: "{app}"; Flags: ignoreversion
 
@@ -78,6 +80,8 @@ Filename: "{sys}\taskkill.exe"; Parameters: "/F /IM orbit-actions.exe /IM orbit-
 
 [UninstallDelete]
 Type: files; Name: "{userappdata}\orbit-actions\api.json"
+Type: files; Name: "{userappdata}\orbit-actions\AGENTS.md"
+Type: files; Name: "{app}\AGENTS.md"
 Type: dirifempty; Name: "{userappdata}\orbit-actions"
 
 [Code]

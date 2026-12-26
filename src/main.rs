@@ -211,7 +211,8 @@ fn main() {
     let args: Vec<String> = std::env::args().collect();
     match args.get(1).map(String::as_str) {
         Some("mcp" | "--mcp") => return mcp::serve(),
-        Some("call") => std::process::exit(mcp::call_once(args.get(2).map_or("", String::as_str), args.get(3))),
+        Some("help" | "--help" | "-h" | "/?") => return mcp::help(),
+        Some("call") => std::process::exit(mcp::call_once(&args[2..])),
         _ => {}
     }
     unsafe {

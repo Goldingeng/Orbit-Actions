@@ -28,6 +28,18 @@ pub fn publish(port: u16) -> Option<String> {
     let path = info_path();
     std::fs::create_dir_all(path.parent()?).ok()?;
     crate::store::write_json(&path, &json!({ "port": port, "token": token, "version": env!("CARGO_PKG_VERSION") })).ok()?;
+    if let Ok(exe) = std::env::current_exe() {
+        let guide = include_str!("../docs/AGENTS.md")
+            .replace("`orbit-actions.exe`, which stands next to this file.", &format!("`{}`.", exe.display()))
+            .replace(".\\orbit-actions.exe", &exe.to_string_lossy())
+            .replace("C:\\path\\to\\orbit-actions.exe", &exe.to_string_lossy());
+        for folder in path.parent().into_iter().chain(exe.parent()) {
+            let file = folder.join("AGENTS.md");
+            if std::fs::read_to_string(&file).ok().as_deref() != Some(&guide) {
+                let _ = std::fs::write(file, &guide);
+            }
+        }
+    }
     Some(token)
 }
 
@@ -157,13 +169,32 @@ pub fn serve() {
     }
 }
 
-pub fn call_once(name: &str, arguments: Option<&String>) -> i32 {
-    let mut text = arguments.cloned().unwrap_or_default();
+pub fn help() {
+    let exe = std::env::current_exe().unwrap_or_default().display().to_string();
+    let mut text = format!(
+        "Orbit Actions {}, a radial menu for Windows.\n\n{INSTRUCTIONS}\n\nRun a tool:\n  orbit-actions.exe call <tool> [JSON arguments, a UTF-8 file with them, or - for standard input] [--out file]\n  In PowerShell add | Out-String, otherwise the output is lost.\n\nMCP server over stdio:\n  orbit-actions.exe mcp\n  claude mcp add --scope user orbit-actions \"--\" \"{exe}\" mcp\n  codex mcp add orbit-actions \"--\" \"{exe}\" mcp\n\nTools:\n",
+        env!("CARGO_PKG_VERSION")
+    );
+    for tool in api::tools().as_array().into_iter().flatten() {
+        let arguments: Vec<&str> = tool["inputSchema"]["properties"].as_object().into_iter().flat_map(|p| p.keys().map(String::as_str)).collect();
+        text.push_str(&format!("  {} {{{}}}\n    {}\n", tool["name"].as_str().unwrap_or(""), arguments.join(", "), tool["description"].as_str().unwrap_or("")));
+    }
+    let _ = write!(std::io::stdout(), "{text}");
+}
+
+pub fn call_once(args: &[String]) -> i32 {
+    let (args, out) = match args.iter().position(|a| a == "--out") {
+        Some(at) => (&args[..at], args.get(at + 1)),
+        None => (args, None),
+    };
+    let name = args.first().map_or("", String::as_str);
+    let mut text = args.get(1).cloned().unwrap_or_default();
     if text == "-" {
-        text.clear();
         let mut bytes = vec![];
         let _ = std::io::stdin().read_to_end(&mut bytes);
         text = String::from_utf8_lossy(&bytes).to_string();
+    } else if !text.trim_start().starts_with('{') && std::path::Path::new(&text).is_file() {
+        text = std::fs::read(&text).map(|bytes| String::from_utf8_lossy(&bytes).to_string()).unwrap_or_default();
     }
     let text = text.trim_start_matches('\u{feff}').trim();
     let reply = match serde_json::from_str::<Value>(if text.is_empty() { "{}" } else { text }) {
@@ -175,8 +206,18 @@ pub fn call_once(name: &str, arguments: Option<&String>) -> i32 {
     };
     let content = &reply["result"]["content"][0];
     let shown = content["text"].as_str().or(content["data"].as_str()).or(reply["error"]["message"].as_str()).unwrap_or("");
+    let failed = reply["result"]["isError"] != false;
+    if let Some(path) = out.filter(|_| !failed) {
+        let bytes = content["data"].as_str().and_then(|data| STANDARD.decode(data).ok()).unwrap_or_else(|| shown.as_bytes().to_vec());
+        let saved = std::fs::write(path, bytes);
+        let _ = match &saved {
+            Ok(()) => writeln!(std::io::stdout(), "Saved to {path}"),
+            Err(error) => writeln!(std::io::stdout(), "The tool has run, but {path} was not written: {error}"),
+        };
+        return i32::from(saved.is_err());
+    }
     let _ = writeln!(std::io::stdout(), "{shown}");
-    i32::from(reply["result"]["isError"] != false)
+    i32::from(failed)
 }
 
 #[cfg(test)]

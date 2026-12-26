@@ -374,7 +374,10 @@ fn general(ed: &mut Editor, ui: &mut egui::Ui) {
         ui.horizontal_wrapped(|ui| {
             let exe = crate::data_dir().join("orbit-actions.exe").to_string_lossy().to_string();
             if ui.button(t("agents-copy-command")).clicked() {
-                ui.ctx().copy_text(format!("claude mcp add --scope user orbit-actions -- \"{exe}\" mcp"));
+                ui.ctx().copy_text(format!("claude mcp add --scope user orbit-actions \"--\" \"{exe}\" mcp"));
+            }
+            if ui.button(t("agents-copy-codex")).clicked() {
+                ui.ctx().copy_text(format!("codex mcp add orbit-actions \"--\" \"{exe}\" mcp"));
             }
             if ui.button(t("agents-copy-json")).clicked() {
                 let config = json!({ "mcpServers": { "orbit-actions": { "command": exe, "args": ["mcp"] } } });
