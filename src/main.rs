@@ -1,15 +1,19 @@
 #![windows_subsystem = "windows"]
 
 mod act;
+mod api;
 mod apps;
 mod draw;
 mod icons;
 mod keys;
 mod math;
+mod mcp;
 mod menu;
 mod pie;
+mod schema;
 #[allow(dead_code)]
 mod sound;
+mod store;
 #[allow(dead_code)]
 mod theme;
 mod tr;
@@ -43,6 +47,7 @@ static SHOWN: AtomicBool = AtomicBool::new(false);
 static PRECISE_TIMER: AtomicBool = AtomicBool::new(false);
 static ALT_HELD: AtomicBool = AtomicBool::new(false);
 static ALT_CLICK: AtomicBool = AtomicBool::new(true);
+pub static BLOCKED: std::sync::Mutex<Vec<String>> = std::sync::Mutex::new(Vec::new());
 
 pub const HIDE: u32 = WM_APP + 1;
 pub const PARENT: u32 = WM_APP + 2;
@@ -58,6 +63,7 @@ const TRAY: u32 = WM_APP + 11;
 pub const INHIBIT: u32 = WM_APP + 12;
 const UPDATE: u32 = WM_APP + 14;
 const REMOTE: u32 = WM_APP + 15;
+pub const OPEN: u32 = WM_APP + 16;
 const CUSTOM: usize = usize::MAX;
 const RELEASES: &str = "https://api.github.com/repos/Goldingeng/Orbit-Actions/releases/latest";
 
@@ -202,11 +208,16 @@ unsafe fn dark_menus() {
 }
 
 fn main() {
+    let args: Vec<String> = std::env::args().collect();
+    match args.get(1).map(String::as_str) {
+        Some("mcp" | "--mcp") => return mcp::serve(),
+        Some("call") => std::process::exit(mcp::call_once(args.get(2).map_or("", String::as_str), args.get(3))),
+        _ => {}
+    }
     unsafe {
         SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
         dark_menus();
         let class = w("orbit-actions");
-        let args: Vec<String> = std::env::args().collect();
         let wanted = request(&args);
 
         let running = FindWindowW(class.as_ptr(), null());
@@ -314,6 +325,8 @@ unsafe fn hotkeys(app: &App) {
     for i in 0..256 {
         UnregisterHotKey(app.hwnd, i);
     }
+    let mut blocked = BLOCKED.lock().unwrap_or_else(|e| e.into_inner());
+    blocked.clear();
     if app.inhibited {
         return;
     }
@@ -324,7 +337,9 @@ unsafe fn hotkeys(app: &App) {
         }
         seen.push(&m.shortcut);
         if let Some((mods, key)) = act::shortcut(&m.shortcut) {
-            RegisterHotKey(app.hwnd, i as i32, mods, key);
+            if RegisterHotKey(app.hwnd, i as i32, mods, key) == 0 {
+                blocked.push(m.shortcut.clone());
+            }
         }
     }
 }
@@ -524,6 +539,7 @@ fn listen(hwnd: isize) {
         let _ = std::fs::create_dir_all(&dir);
         let _ = std::fs::write(dir.join("ipc-info.json"), format!("{{\n  \"port\": {port},\n  \"apiVersion\": 2\n}}"));
     }
+    let token = mcp::publish(port).map(|token| format!("Bearer {token}"));
     static CLIENTS: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
     std::thread::spawn(move || {
         for stream in listener.incoming().flatten() {
@@ -531,6 +547,7 @@ fn listen(hwnd: isize) {
                 CLIENTS.fetch_sub(1, Relaxed);
                 continue;
             }
+            let token = token.clone();
             std::thread::spawn(move || {
                 struct Leave;
                 impl Drop for Leave {
@@ -540,21 +557,36 @@ fn listen(hwnd: isize) {
                 }
                 let _leave = Leave;
                 let _ = stream.set_read_timeout(Some(Duration::from_secs(30)));
+                let mut agent = false;
                 let from_page = |request: &tungstenite::handshake::server::Request, response| {
                     if request.headers().contains_key("origin") {
                         let mut refusal = tungstenite::handshake::server::ErrorResponse::new(None);
                         *refusal.status_mut() = tungstenite::http::StatusCode::FORBIDDEN;
                         return Err(refusal);
                     }
+                    let given = request.headers().get("authorization").and_then(|value| value.to_str().ok());
+                    agent = given.is_some() && given == token.as_deref();
                     Ok(response)
                 };
                 let mut limits = tungstenite::protocol::WebSocketConfig::default();
                 limits.max_message_size = Some(1 << 20);
                 limits.max_frame_size = Some(1 << 20);
                 let Ok(mut socket) = tungstenite::accept_hdr_with_config(stream, from_page, Some(limits)) else { return };
+                if agent {
+                    socket.set_config(|limits| {
+                        limits.max_message_size = Some(16 << 20);
+                        limits.max_frame_size = Some(16 << 20);
+                    });
+                }
                 while let Ok(message) = socket.read() {
-                    if let tungstenite::Message::Text(text) = message {
-                        post_text(hwnd, REMOTE, text.to_string());
+                    let tungstenite::Message::Text(text) = message else { continue };
+                    if !serde_json::from_str::<Value>(&text).is_ok_and(|message| message["jsonrpc"].is_string()) {
+                        post_text(hwnd, REMOTE, text);
+                        continue;
+                    }
+                    let reply = if agent { mcp::handle(&text, mcp::run) } else { Some(mcp::error(Value::Null, -32001, "The token from api.json is missing or wrong")) };
+                    if reply.is_some_and(|reply| socket.send(tungstenite::Message::Text(reply.to_string())).is_err()) {
+                        break;
                     }
                 }
             });
@@ -1306,6 +1338,12 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) 
                 handle_events(app);
                 frame(app);
             }
+        }
+        OPEN => {
+            if app.pie.is_some() {
+                finish_hide(app);
+            }
+            open(app, wp);
         }
         INHIBIT => {
             app.inhibited = wp != 0;

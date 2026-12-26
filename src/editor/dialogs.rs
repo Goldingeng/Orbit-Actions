@@ -368,6 +368,20 @@ fn general(ed: &mut Editor, ui: &mut egui::Ui) {
         number_row(ui, &mut c, "gesturePauseTimeout", t("gesture-pause-timeout"), t("gesture-pause-timeout-info"), 100.0, 0.0..=2000.0, " ms");
         number_row(ui, &mut c, "fixedStrokeLength", t("fixed-stroke-length"), t("fixed-stroke-length-info"), 0.0, 0.0..=1000.0, " px");
 
+        heading(ui, t("agents"));
+        bool_row(ui, &mut c, "enableAgentApi", t("agents-allow"), t("agents-allow-info"), true);
+        ui.label(RichText::new(t("agents-note")).color(tone.dim));
+        ui.horizontal_wrapped(|ui| {
+            let exe = crate::data_dir().join("orbit-actions.exe").to_string_lossy().to_string();
+            if ui.button(t("agents-copy-command")).clicked() {
+                ui.ctx().copy_text(format!("claude mcp add --scope user orbit-actions -- \"{exe}\" mcp"));
+            }
+            if ui.button(t("agents-copy-json")).clicked() {
+                let config = json!({ "mcpServers": { "orbit-actions": { "command": exe, "args": ["mcp"] } } });
+                ui.ctx().copy_text(serde_json::to_string_pretty(&config).unwrap_or_default());
+            }
+        });
+
         heading(ui, t("backup-and-restore"));
         ui.horizontal_wrapped(|ui| {
             let menus_path = crate::data_dir().join("menus.json");

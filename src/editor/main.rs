@@ -13,6 +13,8 @@ mod theme;
 #[allow(dead_code)]
 #[path = "../sound.rs"]
 mod sound;
+#[path = "../store.rs"]
+mod store;
 
 mod dialogs;
 mod icons;
@@ -28,9 +30,12 @@ mod tr;
 use eframe::egui::{self, Align2, Color32, CornerRadius, FontFamily, FontId, Rect, RichText, Sense, Stroke, Vec2};
 use serde_json::{json, Value};
 use std::path::PathBuf;
+use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
+use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use icons::Icons;
+use store::write_json;
 use tr::Tr;
 
 pub const STAR: &str = include_str!("../../assets/brand/star.svg");
@@ -78,6 +83,7 @@ pub struct Editor {
     undo: Vec<Value>,
     redo: Vec<Value>,
     pending: Option<Instant>,
+    outside: Arc<AtomicBool>,
 
     pub menu: usize,
     pub stack: Vec<usize>,
@@ -155,17 +161,6 @@ fn risky_actions(item: &Value) -> Vec<String> {
         found.extend(risky_actions(child));
     }
     found
-}
-
-fn write_json(path: &PathBuf, value: &Value) -> std::io::Result<()> {
-    let text = serde_json::to_string_pretty(value).map_err(std::io::Error::other)?;
-    let mut temp = path.clone().into_os_string();
-    temp.push(".tmp");
-    let temp = PathBuf::from(temp);
-    std::fs::write(&temp, text)?;
-    std::fs::rename(&temp, path).inspect_err(|_| {
-        let _ = std::fs::remove_file(&temp);
-    })
 }
 
 pub fn notify_daemon() {
@@ -289,6 +284,22 @@ impl Editor {
         }
         let intro = config["showIntroductionDialog"].as_bool().unwrap_or(true);
 
+        let outside = Arc::new(AtomicBool::new(false));
+        let (changed, wake, files) = (outside.clone(), cc.egui_ctx.clone(), [menus_path.clone(), config_path.clone()]);
+        std::thread::spawn(move || {
+            let stamps = || files.each_ref().map(|f| std::fs::metadata(f).and_then(|m| m.modified()).ok());
+            let mut seen = stamps();
+            loop {
+                std::thread::sleep(Duration::from_millis(500));
+                let now = stamps();
+                if now != seen {
+                    seen = now;
+                    changed.store(true, Relaxed);
+                    wake.request_repaint();
+                }
+            }
+        });
+
         let mut editor = Editor {
             committed: doc.clone(),
             saved_config: config.clone(),
@@ -299,6 +310,7 @@ impl Editor {
             undo: vec![],
             redo: vec![],
             pending: None,
+            outside,
             menu: 0,
             stack: vec![],
             selected: None,
@@ -392,6 +404,8 @@ impl Editor {
     }
 
     pub fn fix_selection(&mut self) {
+        let collections = self.doc["collections"].as_array().map_or(0, Vec::len);
+        self.collection = self.collection.filter(|&c| c < collections);
         let count = self.menus().len();
         if self.menu >= count {
             self.menu = count.saturating_sub(1);
@@ -424,6 +438,37 @@ impl Editor {
             self.save_failed(&self.menus_path, error);
         }
         notify_daemon();
+    }
+
+    fn adopt(&mut self) {
+        if !self.outside.swap(false, Relaxed) {
+            return;
+        }
+        let config = read_json(&self.config_path);
+        if config.is_object() && config != self.saved_config {
+            if config["locale"] != self.saved_config["locale"] {
+                self.tr = Tr::new(config["locale"].as_str().unwrap_or("auto"));
+            }
+            self.saved_config = config.clone();
+            self.config = config;
+        }
+        let doc = read_json(&self.menus_path);
+        if !doc["menus"].is_array() || doc == self.committed {
+            return;
+        }
+        self.undo.push(std::mem::replace(&mut self.doc, doc));
+        if self.undo.len() > 200 {
+            self.undo.remove(0);
+        }
+        self.redo.clear();
+        self.pending = None;
+        self.committed = self.doc.clone();
+        self.recording = Recording::None;
+        self.drag = None;
+        if !matches!(self.dialog, Dialog::Settings | Dialog::Themes | Dialog::About | Dialog::Intro) {
+            self.dialog = Dialog::None;
+        }
+        self.fix_selection();
     }
 
     fn checkpoint(&mut self, ctx: &egui::Context) {
@@ -857,6 +902,7 @@ impl eframe::App for Editor {
             }
         }
         let tone = colors(ctx);
+        self.adopt();
         self.shortcuts(ctx);
         keys::record(self, ctx);
         self.icons.poll(ctx);

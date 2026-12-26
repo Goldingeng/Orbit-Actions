@@ -26,7 +26,7 @@ fn from_rgba(img: apps::Image) -> Option<Pixmap> {
 
 fn load(theme: &str, icon: &str) -> Option<Pixmap> {
     if theme == "system" {
-        let list = APPS.get_or_init(apps::list);
+        let list = installed();
         let app = list.iter().find(|a| a.name == icon || a.id == icon)?;
         return from_rgba(apps::icon(&app.id, 128)?);
     }
@@ -36,6 +36,10 @@ fn load(theme: &str, icon: &str) -> Option<Pixmap> {
         return crate::draw::svg(&String::from_utf8_lossy(&bytes), 128.0, None);
     }
     Pixmap::decode_png(&bytes).ok()
+}
+
+pub fn installed() -> &'static [apps::App] {
+    APPS.get_or_init(apps::list)
 }
 
 pub fn image(theme: &str, icon: &str) -> Option<Arc<Pixmap>> {

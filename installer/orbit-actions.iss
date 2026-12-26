@@ -76,6 +76,10 @@ Filename: "{app}\orbit-actions.exe"; WorkingDir: "{app}"; Description: "{cm:Laun
 [UninstallRun]
 Filename: "{sys}\taskkill.exe"; Parameters: "/F /IM orbit-actions.exe /IM orbit-actions-settings.exe"; Flags: runhidden; RunOnceId: "StopOrbit"
 
+[UninstallDelete]
+Type: files; Name: "{userappdata}\orbit-actions\api.json"
+Type: dirifempty; Name: "{userappdata}\orbit-actions"
+
 [Code]
 function IsPlainX86: Boolean;
 begin

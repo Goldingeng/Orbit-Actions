@@ -71,10 +71,10 @@ fn vk_of(k: &str) -> Option<u16> {
             return Some(c as u16);
         }
     }
-    if let Some(d) = k.strip_prefix('f').and_then(|d| d.parse::<u16>().ok()) {
+    if let Some(d) = k.strip_prefix('f').and_then(|d| d.parse::<u16>().ok()).filter(|d| (1..=24).contains(d)) {
         return Some(0x6F + d);
     }
-    if let Some(d) = k.strip_prefix("num").and_then(|d| d.parse::<u16>().ok()) {
+    if let Some(d) = k.strip_prefix("num").and_then(|d| d.parse::<u16>().ok()).filter(|d| *d < 10) {
         return Some(0x60 + d);
     }
     Some(match k {
@@ -219,6 +219,22 @@ unsafe extern "system" fn each(h: HWND, _: LPARAM) -> BOOL {
         return 0;
     }
     1
+}
+
+unsafe extern "system" fn collect(h: HWND, list: LPARAM) -> BOOL {
+    let name = title(h);
+    if IsWindowVisible(h) != 0 && !name.is_empty() {
+        let mut pid = 0;
+        GetWindowThreadProcessId(h, &mut pid);
+        (*(list as *mut Vec<(String, String)>)).push((exe_name(pid), name));
+    }
+    1
+}
+
+pub fn windows() -> Vec<(String, String)> {
+    let mut list: Vec<(String, String)> = vec![];
+    unsafe { EnumWindows(Some(collect), &mut list as *mut _ as LPARAM) };
+    list
 }
 
 fn focus(app: &str, window: &str) {

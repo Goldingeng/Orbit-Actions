@@ -148,6 +148,7 @@ A radial menu that can run commands needs clear trust boundaries. Your own `menu
 - **Imported menus.** Before a menu file is imported in the settings window, Orbit Actions lists every action in it that runs a command, opens a file, opens a link that is not `http`, `https` or `mailto`, sends a WebSocket message, changes the clipboard, presses keys or plays a macro, including actions that run on hover, and asks whether to import it.
 - **Menus sent by other programs.** Scripts can show their own menus through the local WebSocket API (`show-custom-menu`). Items of such a menu are marked as remote. Before a remote item runs one of the actions above or opens any link, including `http` and `https`, Orbit Actions hides the menu and asks. Templates such as `{{window_name}}` are filled in before the check, so the prompt shows exactly what will run and a new value asks again. The answer is remembered for that exact action in `trusted-actions.json` next to the program.
 - **Local WebSocket API.** It listens on `127.0.0.1` only, on a random port. Connections from web pages are refused, since browsers always send an `Origin` header and local scripts do not. At most 16 clients and 1 MB per message are accepted, and a client that stays silent for 30 seconds is disconnected.
+- **AI agents.** Menus made through the agent API are saved to `menus.json` and trusted like your own, so let only agents you trust connect. The API uses the same local port and needs a random token that is created at every start and stored in `%APPDATA%\orbit-actions\api.json`, inside your Windows profile. No tool runs the actions of a menu: they run only when you select an item or point at it. Every change is checked first, and a wrong one is refused as a whole. The API can be turned off in the general settings.
 - **Command templates.** When `{{app_name}}` or `{{window_name}}` is used in a command, only letters, digits, spaces and `. , - _ : + # @ [ ] / \` are kept from the substituted text, so a window or tab title cannot inject its own command into `cmd`, PowerShell or any other shell.
 - **No data leaves your PC** except the optional update check against `api.github.com`. There is no telemetry, keys are never logged, and updates are never downloaded or run automatically.
 
@@ -205,6 +206,42 @@ Settings (`orbit-actions-settings.exe`):
 ## Configuration
 
 Menus and settings are stored in `menus.json` and `config.json` next to the program. The format is compatible with Kando 3, so an existing Kando configuration can be copied over as is. On the first start Orbit Actions also picks up `%APPDATA%\kando\menus.json` if it exists.
+
+## AI agents
+
+AI agents such as Claude can build menus for you: create and change menus, items, actions, shortcuts, conditions, collections, themes and settings, find icons and installed programs, look at a picture of the result and undo their changes. The API is a local [MCP](https://modelcontextprotocol.io) server inside `orbit-actions.exe`.
+
+Connect Claude Code with one command, or copy it from Settings → General settings → AI agents:
+
+```
+claude mcp add --scope user orbit-actions -- "%LOCALAPPDATA%\Orbit Actions\orbit-actions.exe" mcp
+```
+
+In PowerShell write `$env:LOCALAPPDATA` instead of `%LOCALAPPDATA%`. Other agents take the same thing as JSON, with the full path to the exe:
+
+```json
+{ "mcpServers": { "orbit-actions": { "command": "C:\\path\\to\\orbit-actions.exe", "args": ["mcp"] } } }
+```
+
+Then ask for what you need, for example "make a menu for Photoshop on Ctrl+Shift+Space". Changes are saved and work at once, also while the settings window is open.
+
+Scripts can call the same tools without MCP. The arguments are JSON, `-` reads them from standard input:
+
+```
+orbit-actions.exe call list_menus
+type menu.json | orbit-actions.exe call create_menu -
+```
+
+| Tools | What they do |
+|---|---|
+| `get_reference` | Formats, actions, key names, settings and themes with an example |
+| `list_menus`, `get_menu`, `create_menu`, `update_menu`, `duplicate_menu`, `move_menu`, `delete_menu` | Menus |
+| `add_items`, `update_item`, `move_item`, `delete_item` | Items and submenus |
+| `set_collections` | Collections |
+| `preview_menu`, `show_menu`, `close_menu` | Picture of a menu, open and close it on the screen |
+| `get_settings`, `update_settings` | All settings and theme colors |
+| `search_icons`, `list_apps`, `list_windows` | Icons, installed programs, open windows |
+| `undo`, `redo` | Take back or repeat the last 50 changes made through the API |
 
 ## Building
 

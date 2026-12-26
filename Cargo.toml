@@ -64,6 +64,7 @@ features = [
     "Win32_Media_Audio",
     "Win32_Networking_WinInet",
     "Win32_System_Registry",
+    "Win32_Security_Cryptography",
     "Win32_UI_Input_XboxController",
 ]
 

@@ -6,7 +6,7 @@ use std::time::Instant;
 use tiny_skia::*;
 
 use crate::math::{self, v, V};
-use crate::menu::{Item, Kind};
+use crate::menu::{Item, Kind, Settings};
 use crate::pie::{Class, Pie};
 use crate::theme::{self, alpha, hsl, mix, Rgba, Style, Theme};
 
@@ -219,6 +219,55 @@ fn simple() -> &'static (FontRef<'static>, HashMap<&'static str, (u32, Option<Rg
             .collect();
         (font, names)
     })
+}
+
+pub fn icon_names(theme: &str) -> Vec<&'static str> {
+    let mut names: Vec<&'static str> = match theme {
+        "material-symbols-rounded" => material().1.keys().copied().collect(),
+        "simple-icons" | "simple-icons-colored" => simple().1.keys().copied().collect(),
+        "kando" => ACTION_ICONS.iter().map(|icon| icon.0).collect(),
+        _ => vec![],
+    };
+    names.sort_unstable();
+    names
+}
+
+pub fn has_icon(theme: &str, icon: &str) -> bool {
+    match theme {
+        "material-symbols-rounded" => material().1.contains_key(icon),
+        "simple-icons" | "simple-icons-colored" => simple().1.contains_key(icon),
+        _ => ACTION_ICONS.iter().any(|known| known.0 == icon),
+    }
+}
+
+pub fn preview(root: &Item, path: &[usize], settings: &Settings) -> Option<Vec<u8>> {
+    let size = (1000, 800);
+    let middle = v(size.0 as f32 / 2.0, size.1 as f32 / 2.0);
+    let mut pie = Pie::new(root, settings, v(size.0 as f32, size.1 as f32), middle, None, false, false);
+    if !path.is_empty() {
+        let mut n = 0;
+        let mut chain = vec![middle];
+        for &i in path {
+            n = *pie.nodes[n].children.get(i)?;
+            let step = math::dir(pie.nodes[n].angle, settings.parent_distance);
+            chain[0] = chain[0] - step;
+            chain.push(step);
+        }
+        pie.restore(path, &chain);
+    }
+    let mut renderer = Renderer::new(settings.theme.clone(), 1.0, false);
+    renderer.area = size;
+    renderer.wedges = settings.wedges;
+    renderer.quick_keys = settings.quick_keys;
+    renderer.underline = settings.underline;
+    renderer.reactive = settings.reactive;
+    renderer.born = Instant::now() - std::time::Duration::from_secs(5);
+    let frame = renderer.render(&pie)?;
+    let margin = 24;
+    let mut image = Pixmap::new(frame.pixmap.width() + margin * 2, frame.pixmap.height() + margin * 2)?;
+    image.fill(Color::from_rgba8(0x6b, 0x72, 0x80, 0xff));
+    image.draw_pixmap(margin as i32, margin as i32, frame.pixmap.as_ref(), &PixmapPaint::default(), Transform::identity(), None);
+    image.encode_png().ok()
 }
 
 pub fn warm() {

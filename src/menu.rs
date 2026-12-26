@@ -97,7 +97,7 @@ fn old(kind: &str, d: &Value) -> Option<Value> {
     Some(a)
 }
 
-fn item(v: &Value, root: bool) -> Item {
+pub fn item(v: &Value, root: bool) -> Item {
     let s = |k: &str| v[k].as_str().unwrap_or("").to_string();
     let t = s("type");
     let mut children: Vec<Item> = v["children"]
